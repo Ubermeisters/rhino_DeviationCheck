@@ -1,6 +1,6 @@
 # DeviationCheck for Rhino 9
 
-See how closely a CAD model matches a 3D scan. DeviationCheck colors the surface by distance, gives you clear percentages, and shows where the scan has no data to check against.
+See how closely a CAD model matches a 3D scan. DeviationCheck colors the surface by distance, gives you clear percentages, and shows where there is no reference data to check against.
 
 ![Deviation color map on a rebuilt steering knuckle](docs/images/analysis-model.png)
 
@@ -26,7 +26,7 @@ These pictures compare a scan of about 5 million triangles with a solid of about
 
 - Works with any mix of meshes, surfaces, polysurfaces, extrusions and SubDs.
 - Measures both ways on every Compare, so a forgotten feature shows up too.
-- Marks areas the scan never captured, instead of reporting a false error.
+- Marks areas with no reference data, instead of reporting a false error.
 - Your own tolerance, limits and colors, remembered between sessions.
 - Lit shading, so you can still read the shape under the colors.
 - Never changes your objects.
@@ -60,7 +60,7 @@ You can also build it yourself, see [Building](#building).
 | Dark red | Past the top limit |
 | Cyan to blue | Minus: the model has extra material |
 | Dark navy | Past the lower limit |
-| Magenta | No scan data here, so this area is unchecked |
+| Magenta | No reference data here, so this area is unchecked |
 
 These are the defaults. Every color can be changed.
 

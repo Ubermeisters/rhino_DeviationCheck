@@ -140,7 +140,7 @@ namespace DeviationCheck
   {
     readonly uint _serial; CancellationTokenSource _cts; bool _loading;
     readonly Label _refText = Text(), _testText = Text(), _status = new Label { Wrap = WrapMode.Word };
-    static readonly string[] Rows = { "Median", "95% within", "RMS", "Highest", "Lowest", "Above tolerance", "Below tolerance", "Past color range", "No scan data", "Points", "Meshing error" };
+    static readonly string[] Rows = { "Median", "95% within", "RMS", "Highest", "Lowest", "Above tolerance", "Below tolerance", "Past color range", "No reference data", "Points", "Meshing error" };
     readonly Label[] _vals = Rows.Select(_ => new Label { Text = "\u2013", TextAlignment = TextAlignment.Right }).ToArray(); readonly Label _detail = new Label { Font = SystemFonts.Bold() }; readonly Label _rangeName = new Label { Text = "Past color range" };
     readonly TextBox _tol = Box(), _up = Box(), _lo = Box(); readonly DropDown _side = new DropDown();
     readonly ColorPicker _cTop = new ColorPicker { Width = 44 }, _cMid = new ColorPicker { Width = 44 }, _cLow = new ColorPicker { Width = 44 }, _cFarTop = new ColorPicker { Width = 44 }, _cFarLow = new ColorPicker { Width = 44 }, _cNone = new ColorPicker { Width = 44 };
@@ -174,7 +174,7 @@ namespace DeviationCheck
 
       var pick = T(R(V("Reference"), B("Pick", () => Run("_DeviationSetReference")), _refText), R(V("Test item"), B("Pick", () => Run("_DeviationSetTest")), _testText));
       var objects = T(new TableRow(pick), new TableRow(H(B("Use visible objects", () => { var m = S.UseVisible(); if (m != null) Say(m); }, "Visible meshes become the reference. Visible surfaces, solids and SubDs become the test item."))));
-      var grid = T(R(V("Tolerance \u00b1"), _tol), R(V("Past top"), null, _cFarTop), R(V("Top"), _up, _cTop), R(V("Middle"), V("in tolerance"), _cMid), R(V("Lower"), _lo, _cLow), R(V("Past lower"), null, _cFarLow), R(V("No scan data"), null, _cNone)); grid.Rows.Add(new TableRow { ScaleHeight = true });
+      var grid = T(R(V("Tolerance \u00b1"), _tol), R(V("Past top"), null, _cFarTop), R(V("Top"), _up, _cTop), R(V("Middle"), V("in tolerance"), _cMid), R(V("Lower"), _lo, _cLow), R(V("Past lower"), null, _cFarLow), R(V("No reference data"), null, _cNone)); grid.Rows.Add(new TableRow { ScaleHeight = true });
       var ranges = T(new TableRow(H(_legend, grid)), new TableRow(_dark),
         new TableRow(H(B("Apply", Apply), B("Limits = 5\u00d7", () => { if (Num(_tol, out double t) && t > 0) { _up.Text = F(5 * t); _lo.Text = F(-5 * t); Apply(); } }, "Set both limits to 5 times the tolerance"), B("Reset", () => { var d = new ColorScale(); d.Tol = S.Scale.Tol; d.Upper = 5 * d.Tol; d.Lower = -d.Upper; S.Scale = d; Changed(); }, "Default colours, with limits at 5 times the tolerance"))));
       var stats = new TableLayout { Spacing = new Size(10, 3) };

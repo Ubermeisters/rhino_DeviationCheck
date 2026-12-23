@@ -246,7 +246,7 @@ namespace DeviationCheck
     {
       var c = Current; if (c == null) return null; double d = c.At(p.X, p.Y, p.Z, out var h, out bool border) * Sign; bool gray = border && Math.Abs(d) > Tolerance;
       var k = gray ? Scale.Unverified : Scale.For(d);
-      var l = new Marker { At = p, Foot = new Point3d(h.X, h.Y, h.Z), Text = prefix + Format(d) + (gray ? " (no scan data)" : ""), Color = Color.FromArgb(k.r, k.g, k.b) };
+      var l = new Marker { At = p, Foot = new Point3d(h.X, h.Y, h.Z), Text = prefix + Format(d) + (gray ? " (no reference data)" : ""), Color = Color.FromArgb(k.r, k.g, k.b) };
       Labels.Add(l); return l;
     }
     void AddMinMax() { if (Stats == null) return; if (Stats.MaxAt >= 0) AddLabel(VertexAt(Stats.MaxAt), "Max "); if (Stats.MinAt >= 0) AddLabel(VertexAt(Stats.MinAt), "Min "); }
