@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>DeviationCheck</AssemblyName>
+    <RootNamespace>DeviationCheck</RootNamespace>
+    <TargetExt>.rhp</TargetExt>
+    <Version>1.0.0</Version>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <GenerateAssemblyTitleAttribute>false</GenerateAssemblyTitleAttribute>
+    <Optimize>true</Optimize>
+    <DebugType>embedded</DebugType>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <OutputPath>..\build\</OutputPath>
+    <RhinoSystem>C:\Program Files\Rhino 9\System</RhinoSystem>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="RhinoCommon" HintPath="$(RhinoSystem)\netcore\RhinoCommon.dll" Private="false" />
+    <Reference Include="Rhino.UI" HintPath="$(RhinoSystem)\netcore\Rhino.UI.dll" Private="false" />
+    <Reference Include="Eto" HintPath="$(RhinoSystem)\Eto.dll" Private="false" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Built for .NET 8 so it also loads on the newer .NET that Rhino 9 uses. -->
+    <KnownFrameworkReference Update="Microsoft.NETCore.App" TargetingPackVersion="8.0.14" />
+    <KnownFrameworkReference Update="Microsoft.WindowsDesktop.App;Microsoft.WindowsDesktop.App.WindowsForms;Microsoft.WindowsDesktop.App.WPF" TargetingPackVersion="8.0.14" />
+    <Compile Include="..\core\Engine.cs" Link="Engine.cs" />
+    <EmbeddedResource Include="icon.ico" LogicalName="DeviationCheck.icon.ico" />
+  </ItemGroup>
+</Project>

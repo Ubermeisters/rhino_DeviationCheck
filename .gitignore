@@ -1,0 +1,11 @@
+bin/
+obj/
+build/
+*.user
+# scans and CAD models never belong here
+*.3dm
+*.stl
+*.stp
+*.step
+*.ply
+*.obj
